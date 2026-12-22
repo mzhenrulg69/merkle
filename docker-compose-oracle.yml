@@ -1,0 +1,14 @@
+services:
+  oracle_merkle:
+    image: gvenzl/oracle-free:23-slim
+    container_name: oracle_merkle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: admin123
+      APP_USER: merkle
+      APP_USER_PASSWORD: merkle123
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+volumes:
+  oracle_data:
